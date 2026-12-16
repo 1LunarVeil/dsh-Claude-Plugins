@@ -1,0 +1,16 @@
+{
+  "name": "dsh-claude-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unofficial DeepSeek Harness adaptations of frequently used Anthropic Claude Code official plugins: skills, LSP, MCP connectors and security guidance hooks.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "install-bundles": "pnpm --dir claude-language-servers install --ignore-scripts && pnpm --dir claude-security-guidance install --ignore-scripts",
+    "setup": "node scripts/setup.mjs",
+    "validate": "node scripts/validate.mjs"
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "build-mcp-app",
+    "dir": "build-mcp-app",
+    "description": "Guidance for building an MCP app with interactive UI/widgets from Anthropic's official mcp-server-dev plugin. Covers MCP UI resources, iframe sandboxing, payload budgets, widget templates and directory review. Some Claude-specific UI behaviour may not be available in DeepSeek Harness; use the general MCP guidance.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "build-mcp-server",
+    "dir": "build-mcp-server",
+    "description": "Guides the design and implementation of an MCP server adapted from Anthropic's official mcp-server-dev plugin. Use when the user wants to build an MCP server or integration: it asks about the use case, recommends remote HTTP versus local stdio/MCPB, covers tool design, auth, resources and deployment, and points to the build-mcp-app and build-mcpb guides.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "build-mcpb",
+    "dir": "build-mcpb",
+    "description": "Guidance for packaging a local MCP server as an MCPB bundle from Anthropic's official mcp-server-dev plugin. Covers the manifest schema, packaging, local security and distribution. Use the generic guidance; MCPB installation is not provided by DeepSeek Harness.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "explanatory-mode",
+    "dir": "explanatory-mode",
+    "description": "Explanatory mode adapted from Anthropic's explanatory-output-style plugin. Invoke /explanatory-mode to add brief educational \"★ Insight\" notes about implementation choices and codebase patterns while staying focused on the task. It changes response style, not tool access.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "learning-mode",
+    "dir": "learning-mode",
+    "description": "Interactive learning mode adapted from Anthropic's learning-output-style plugin. Invoke /learning-mode or load it when the user wants to learn by doing. It asks the user to write short meaningful code contributions at decision points, explains trade-offs and adds educational insight; it changes response style, not tool access.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  }
+]

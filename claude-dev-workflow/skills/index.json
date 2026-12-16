@@ -1,0 +1,83 @@
+[
+  {
+    "name": "claude-md-improver",
+    "dir": "claude-md-improver",
+    "description": "Audits CLAUDE.md and AGENTS.md repository instructions against Anthropic's official claude-md-management quality rubric, prints a scored quality report, and only after approval makes targeted edits. Use when the user asks to audit, improve or update project memory files.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "clean-gone",
+    "dir": "clean-gone",
+    "description": "Safely cleans local branches whose upstream was deleted ([gone]), including associated Git worktrees, converted from Anthropic's official commit-commands plugin. Lists candidates and asks for confirmation before any force removal. Use only when the user explicitly asks to prune [gone] branches.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "code-review",
+    "dir": "code-review",
+    "description": "High-signal pull request review adapted from Anthropic's official code-review plugin. Use for /code-review [PR number|URL] [--comment] or when asked to review a PR or branch diff. It fetches the PR, checks review scope, runs independent reviewer and verifier subagents, and reports only validated bugs and CLAUDE.md/AGENTS.md violations. --comment posts one summary comment with gh.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "code-simplifier",
+    "dir": "code-simplifier",
+    "description": "Simplifies and refines recently changed code for clarity, consistency and maintainability without changing behavior, following project conventions from CLAUDE.md/AGENTS.md. Converted from Anthropic's official code-simplifier agent. Use when code has just been written or the user asks to simplify or refactor it for readability.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "commit",
+    "dir": "commit",
+    "description": "Creates one clean git commit from the current repository changes, converted from Anthropic's official commit-commands plugin. Use when explicitly asked to commit or invoked as /commit. Reviews status and diffs, excludes secrets and unrelated files, stages the right files and writes a focused message.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "commit-push-pr",
+    "dir": "commit-push-pr",
+    "description": "Commits current changes, pushes a feature branch and opens a GitHub pull request with gh, converted from Anthropic's official commit-commands plugin. Use when explicitly asked to commit, push and open a PR or invoked as /commit-push-pr. Requires an authenticated gh CLI and a GitHub remote; never force-pushes.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "feature-dev",
+    "dir": "feature-dev",
+    "description": "Guided feature development adapted from Anthropic's official feature-dev plugin. Use for /feature-dev <feature request> or when asked to plan or build a substantial feature. It explores the codebase with subagents, asks clarifying questions, compares architectures, waits for explicit approval before editing code, then runs a focused quality review.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "frontend-design",
+    "dir": "frontend-design",
+    "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one, from Anthropic's official frontend-design plugin. Use for aesthetic direction, typography, layout, copy, restrained motion and avoiding templated AI design defaults.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  },
+  {
+    "name": "pr-review",
+    "dir": "pr-review",
+    "description": "Comprehensive review of local changes or a pull request using Anthropic's official pr-review-toolkit prompts. Invoke /pr-review [all|comments|tests|errors|types|code|simplify] [parallel]. Spawns specialist subagents for comments, tests, error handling, types, general code quality and simplification, then aggregates findings by severity.",
+    "invocation": {
+      "modelInvocable": true,
+      "userInvocable": true
+    }
+  }
+]

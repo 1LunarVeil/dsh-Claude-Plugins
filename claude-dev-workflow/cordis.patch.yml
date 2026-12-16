@@ -1,0 +1,4 @@
+- insert:
+    - id: claude-dev-workflow-skills
+      name: '@local/claude-dev-workflow'
+      config: {}

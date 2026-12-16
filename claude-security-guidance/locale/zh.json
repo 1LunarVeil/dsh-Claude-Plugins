@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude 安全编码指引",
+    "description": "将 Anthropic 官方 security-guidance 插件适配到 DeepSeek Harness。每次 DSH 的 write/edit 后会运行模式规则并提示不安全代码，每次用户提示时记录工作区基线。LLM 差异审查与提交时的实时密钥扫描默认关闭，因为需要 Anthropic 凭据。本插件依赖 DSH 的 Claude hook 桥与 Windows Python 3；不会改写工具结果，也不会阻止写入。"
+  }
+}

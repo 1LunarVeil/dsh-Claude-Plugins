@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude 语言服务",
+    "description": "将 Anthropic 官方 typescript-lsp 与 pyright-lsp 插件转换为 DeepSeek Harness 原生 LSP 能力。新增只读的 lsp 工具（定义、引用、实现、悬停文档），支持 TypeScript/JavaScript 与 Python，使用本机 Node 启动 typescript-language-server 6.1.0 和 pyright 1.1.414。路径按本机配置并指向插件自带的服务器包；未配置其他语言。"
+  }
+}

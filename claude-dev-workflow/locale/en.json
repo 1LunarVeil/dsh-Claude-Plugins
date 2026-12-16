@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude development workflow",
+    "description": "Native DeepSeek Harness skills adapted from Anthropic's official code-review, feature-dev, code-simplifier, pr-review-toolkit, frontend-design, commit-commands and claude-md-management plugins. Invoke /code-review, /feature-dev, /pr-review, /code-simplifier, /frontend-design, /commit, /commit-push-pr, /clean-gone or /claude-md-improver; the model can also load them on demand. PR and commit skills use git and the GitHub CLI (gh), and clean-gone asks for confirmation before deleting branches."
+  }
+}

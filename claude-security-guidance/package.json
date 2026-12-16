@@ -1,0 +1,35 @@
+{
+  "name": "@local/claude-security-guidance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anthropic's security-guidance plugin adapted as a DeepSeek Harness hooks bundle",
+  "type": "module",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "hooks.dsh.json",
+    "assets",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "NOTICE.md",
+    "LICENSE.upstream"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-hooks-claude-code": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-hook-protocol": "0.3.0-rc.2"
+  }
+}

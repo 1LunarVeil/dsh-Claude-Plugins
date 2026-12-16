@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude MCP connectors",
+    "description": "Adds two MCP servers from Anthropic's official external plugins. Context7 provides version-specific documentation lookup over hosted streamable HTTP and loads its tools eagerly. Playwright provides browser automation and end-to-end testing through npx and loads its tools on demand; it uses the installed Chrome browser and may download its npm package on first start. Both servers run with network access; read the README for setup, privacy and troubleshooting."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude security guidance",
+    "description": "Adapts Anthropic's official security-guidance plugin to DeepSeek Harness. Pattern rules warn about insecure code just after DSH write/edit calls, and a baseline of the working tree is captured on each prompt. LLM diff review and live-key commit scanning are not enabled by default because they need Anthropic credentials. This bundle uses the DSH Claude-hooks bridge and a Windows Python 3 installation; it does not modify tool results or block writes."
+  }
+}

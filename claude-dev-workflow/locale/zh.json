@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude 开发工作流技能",
+    "description": "由 Anthropic 官方 code-review、feature-dev、code-simplifier、pr-review-toolkit、frontend-design、commit-commands 与 claude-md-management 插件改编的原生 DeepSeek Harness 技能。可用 /code-review、/feature-dev、/pr-review、/code-simplifier、/frontend-design、/commit、/commit-push-pr、/clean-gone、/claude-md-improver 调用，模型也会按需加载。PR 与提交类技能依赖 git 和 GitHub CLI（gh）；clean-gone 删除分支前会先请求确认。"
+  }
+}

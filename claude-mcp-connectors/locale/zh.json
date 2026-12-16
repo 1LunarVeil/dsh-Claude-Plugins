@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude MCP 连接器",
+    "description": "加入 Anthropic 官方 external 插件中的两个 MCP 服务器。Context7 通过托管 streamable HTTP 提供指定版本文档查询，工具立即加载；Playwright 通过 npx 提供浏览器自动化与端到端测试，工具按需加载，使用已安装的 Chrome，首次启动可能下载 npm 包。两个服务器都需要网络访问；安装、隐私与排错见 README。"
+  }
+}

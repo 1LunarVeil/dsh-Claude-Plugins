@@ -1,0 +1,28 @@
+{
+  "description": "DeepSeek Harness adaptation of security-guidance. Pattern-based warnings on DSH write/edit and git baseline capture run through the shell service's Windows PowerShell. LLM-based Stop/commit reviews are disabled in this config because they need Anthropic credentials.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$env:ENABLE_CODE_SECURITY_REVIEW='0'; $env:ENABLE_COMMIT_REVIEW='0'; $env:ENABLE_KEY_SCAN='0'; $env:ENABLE_STOP_REVIEW='0'; & 'python.exe' '${CLAUDE_PLUGIN_ROOT}/hooks/security_reminder_hook.py'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write|edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$env:ENABLE_CODE_SECURITY_REVIEW='0'; $env:ENABLE_COMMIT_REVIEW='0'; $env:ENABLE_KEY_SCAN='0'; $env:ENABLE_STOP_REVIEW='0'; & 'python.exe' '${CLAUDE_PLUGIN_ROOT}/hooks/security_reminder_hook.py'",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

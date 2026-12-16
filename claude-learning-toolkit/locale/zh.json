@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude 学习工具包",
+    "description": "由 Anthropic 官方插件改编的五个原生 DeepSeek Harness 技能：/learning-mode 与 /explanatory-mode 把默认常开的学习输出风格改为按需技能，加载后在当前会话持续生效，新会话恢复默认；/build-mcp-server、/build-mcp-app、/build-mcpb 提供 mcp-server-dev 的 MCP 服务器设计与打包指南。Claude 专有的宿主特性可能在 DSH 中不可用。"
+  }
+}

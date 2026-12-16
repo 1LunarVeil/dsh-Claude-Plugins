@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude learning toolkit",
+    "description": "Five native DeepSeek Harness skills adapted from Anthropic's official plugins: /learning-mode and /explanatory-mode turn the always-on learning output styles into on-demand skills. Once loaded they last for the current session; a new session returns to the default style. /build-mcp-server, /build-mcp-app and /build-mcpb bring the mcp-server-dev design and packaging guides. Claude-specific host features may not exist in DSH."
+  }
+}

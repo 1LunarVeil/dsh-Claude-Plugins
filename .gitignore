@@ -1,0 +1,20 @@
+# Installed dependencies (recreate with pnpm install --ignore-scripts inside each bundle)
+node_modules/
+
+# Generated per-machine Loader patches (recreate with: node scripts/setup.mjs)
+/claude-language-servers/cordis.patch.yml
+/claude-security-guidance/cordis.patch.yml
+
+# Local secrets and runtime state — never commit these
+.env
+.env.*
+*.log
+.playwright-mcp/
+__pycache__/
+*.py[cod]
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

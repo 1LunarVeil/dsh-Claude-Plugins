@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Claude language servers",
+    "description": "Converts Anthropic's official typescript-lsp and pyright-lsp plugins into DeepSeek Harness native LSP support. Adds the read-only lsp tool (definition, references, implementation, hover) for TypeScript/JavaScript and Python, using typescript-language-server 6.1.0 and pyright 1.1.414 launched with the local Node runtime. Paths target this machine and the bundle's own installed server packages; other languages are not configured."
+  }
+}
