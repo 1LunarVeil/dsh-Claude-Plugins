@@ -12,6 +12,6 @@ Issues and pull requests are welcome.
 
 ## Scope
 
-This repository is a curated collection of **DeepSeek Harness-native adaptations**. It is not a generic Claude Code compatibility runtime and does not claim that arbitrary Claude plugins will load unchanged. New conversions should fit DSH's actual extension points and be tested against DSH 0.3.0-rc.2.
+This repository is a curated collection of **DeepSeek Harness-native adaptations**. It is not a generic Claude Code compatibility runtime and does not claim that arbitrary Claude plugins will load unchanged. New conversions should fit DSH's actual extension points and be tested against a version listed in the compatibility table in [README](README.md).
 
 Useful contributions: Windows/macOS/Linux portability, making `claude-security-guidance` cross-platform, upstream Claude plugin updates, additional LSP server templates, and accurate tests. Please avoid adding unrelated third-party code or modifying your local upstream `claude-plugins-official` checkout.

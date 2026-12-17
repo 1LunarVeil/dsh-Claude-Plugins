@@ -26,10 +26,10 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.3.0-rc.3"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-hooks-claude-code": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-hook-protocol": "0.3.0-rc.2"
+    "@deepseek-ai/dsh-hooks-claude-code": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-hook-protocol": "0.3.0-rc.3"
   }
 }

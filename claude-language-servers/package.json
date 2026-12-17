@@ -24,12 +24,12 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.3.0-rc.3"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-lsp": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-lsp-stdio": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-tool-lsp": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-lsp": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-lsp-stdio": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-tool-lsp": "0.3.0-rc.3",
     "pyright": "1.1.414",
     "typescript": "6.0.3",
     "typescript-language-server": "6.1.0"

@@ -2,7 +2,16 @@
 
 > **Unofficial.** DeepSeek Harness adaptations of selected Anthropic Claude Code official plugins — skills, LSP, MCP connectors and security guidance hooks. Not affiliated with or endorsed by Anthropic, Upstash, Microsoft or the DeepSeek Harness maintainers.
 
-选取 Claude Code 官方插件中**高频使用**的部分插件，转成 **DeepSeek Harness 0.3.0-rc.2 原生可用**的 bundle。它不是“加载任意 Claude 插件的兼容层”，而是 5 个经过整理与验证的精选移植。
+选取 Claude Code 官方插件中**高频使用**的部分插件，转成 **DeepSeek Harness 0.3.0-rc.3 原生可用**的 bundle。它不是“加载任意 Claude 插件的兼容层”，而是 5 个经过整理与验证的精选移植。
+
+## 兼容性
+
+| 代码版本 | DeepSeek Harness Desktop | 验证日期 |
+|---|---|---|
+| 当前 `main`（本次更新） | **0.3.0-rc.3** | 2026-12-17，Windows + PowerShell |
+| [初始提交 78ffbaf](https://github.com/1LunarVeil/dsh-Claude-Plugins/commit/78ffbafd679c7b06c6d4b7ceed5802da70d357da)（v0.1.0） | **0.3.0-rc.2** | 2026-12-16，Windows + PowerShell |
+
+当前 `main` 的 5 个 bundle 均声明 `engines.dsh: "^0.3.0-rc.3"`；`claude-language-servers` 与 `claude-security-guidance` 使用的官方桥接包也固定为 `0.3.0-rc.3`，与 DSH 本体版本配套。DSH 的预发布版之间可能存在 API 或依赖差异：**rc.2 请使用初始提交，当前版本不声明支持 rc.2，也不保证兼容后续的 rc.4 等版本**。这里的“已验证”指 Windows + PowerShell 的 Desktop profile；其他平台未测试。
 
 ## 包含的 5 个 bundle
 
@@ -18,9 +27,9 @@
 
 ## 环境要求
 
-- **已验证**：Windows + PowerShell 下的 DeepSeek Harness Desktop **0.3.0-rc.2**。`engines.dsh` 为 `^0.3.0-rc.2`。
-- Node.js **≥ 22.22.2**（实测 24.16.0；`typescript-language-server@6.1.0` 的要求）与 pnpm（实测 11.28.5）。
-- **claude-security-guidance** 的 hooks 在本版本仅支持 Windows：需要 `python.exe` 在 PATH 中（实测 Python 3.11.9）和 DSH 的 `@deepseek-ai/dsh-hooks-claude-code@0.3.0-rc.2` 桥接包（随 pnpm 安装）。
+- **已验证**：Windows + PowerShell 下的 DeepSeek Harness Desktop **0.3.0-rc.3**（2026-12-17，5 个 bundle）。当前所有 bundle 的 `engines.dsh` 均为 `^0.3.0-rc.3`；rc.2 对应上表的初始提交。
+- 用于 `scripts/setup.mjs` 和 LSP 子进程的 Node.js **≥ 22.22.2**（实测 24.16.0；`typescript-language-server@6.1.0` 的要求）与 pnpm（实测 11.28.5）。DSH 0.3.0-rc.3 包自身的 `engines.node` 为 `^24.22.3 || >=26.13.1`；Desktop 使用其自带运行时。
+- **claude-security-guidance** 的 hooks 在本版本仅支持 Windows：需要 `python.exe` 在 PATH 中（实测 Python 3.11.9）和 DSH 的 `@deepseek-ai/dsh-hooks-claude-code@0.3.0-rc.3` 桥接包（随 pnpm 安装）。
 - 第一次使用 `claude-mcp-connectors` 需要网络；Playwright 会通过 `npx -y @playwright/mcp@0.0.87` 首次下载包，并使用本机 Chrome。Context7 使用匿名额度。
 - 可选：`git`；`gh`（`commit-push-pr`、`code-review --comment` 需要）；Python 3 与 `typescript`/`pyright` 依赖由 setup 脚本自动处理。
 - Linux/macOS 的 LSP、技能与 MCP 理论上可用但**未在本仓库测试**；`security-guidance` 的 hooks 仅在 Windows 生成配置。

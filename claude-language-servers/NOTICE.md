@@ -9,8 +9,8 @@ Runtime dependencies installed in this bundle's own `node_modules` (not copied u
 - `typescript-language-server@6.1.0`
 - `typescript@6.0.3` (compiler runtime required by typescript-language-server)
 - `pyright@1.1.414`
-- `@deepseek-ai/dsh-lsp@0.3.0-rc.2`
-- `@deepseek-ai/dsh-lsp-stdio@0.3.0-rc.2`
-- `@deepseek-ai/dsh-tool-lsp@0.3.0-rc.2`
+- `@deepseek-ai/dsh-lsp@0.3.0-rc.3`
+- `@deepseek-ai/dsh-lsp-stdio@0.3.0-rc.3`
+- `@deepseek-ai/dsh-tool-lsp@0.3.0-rc.3`
 
-DeepSeek Harness does not ship the LSP packages in the installed 0.3.0-rc.2 distribution, so they were obtained from the public npm registry at the same exact version. See each package's own license in `node_modules`. The bundle's patch and metadata are original work.
+DeepSeek Harness does not ship the LSP packages in the installed 0.3.0-rc.3 distribution, so they were obtained from the public npm registry at the same exact version. See each package's own license in `node_modules`. The bundle's patch and metadata are original work.

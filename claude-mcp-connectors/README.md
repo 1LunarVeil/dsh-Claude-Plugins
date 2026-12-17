@@ -30,7 +30,7 @@ The upstream declaration used `npx @playwright/mcp@latest`. Here it is pinned to
 - `startupTimeoutMs: 30000` for Context7 and `180000` for Playwright; `toolCallTimeoutMs: 180000` for Playwright.
 - `reconnect.enabled: true`, `maxAttempts: 3` for both.
 
-No local dependencies are required for this bundle; the MCP client implementation is shipped with DSH 0.3.0-rc.2. The source of each server is not copied into the bundle. The upstream license copy is `LICENSE.upstream` (see `NOTICE.md`).
+No local dependencies are required for this bundle; the MCP client implementation is shipped with the DSH runtime (validated with DSH 0.3.0-rc.3). The source of each server is not copied into the bundle. The upstream license copy is `LICENSE.upstream` (see `NOTICE.md`).
 
 Disable or remove `claude-mcp-context7` / `claude-mcp-playwright` rows or the bundle in **Plugins** to disconnect the servers. Since `npx` may have cached the Playwright package under the npm cache, that shared cache is not removed with the bundle.
 

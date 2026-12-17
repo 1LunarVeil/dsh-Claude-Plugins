@@ -1,6 +1,8 @@
-# 验证记录（DeepSeek Harness 0.3.0-rc.2 / Windows）
+# 验证记录（DeepSeek Harness 0.3.0-rc.2 / 0.3.0-rc.3 / Windows）
 
 本记录来自移植与测试过程中的真实运行结果，并已去除个人目录、会话 ID 等本机信息。开源整理后又做了一轮“重新生成配置 → 重新加载 → 复测”，见文末。
+
+**当前适配基线（2026-12-17）**：当前 `main` 在 DeepSeek Harness Desktop **0.3.0-rc.3** 上的复验见第 8 节。第 1–7 节保留 2026-12-16 的 **0.3.0-rc.2** 历史验证记录；当前 `main` 的 `engines.dsh` 为 `^0.3.0-rc.3`，不再声明支持 rc.2。
 
 **测试环境：** Windows + PowerShell；DeepSeek Harness Desktop 0.3.0-rc.2（`DSH_PROFILE=desktop`）；Node v24.16.0；pnpm 11.28.5；Python 3.11.9；上游 Claude 插件快照提交 `2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5`（2026-12-15）。
 
@@ -86,3 +88,36 @@
 - 通过 `git`/`.gitignore` 预检确认：`node_modules/`、两个生成的 `cordis.patch.yml`、`.env`、日志、`.playwright-mcp/`、`__pycache__/` 都不会进入待提交文件。
 
 完整命令与限制以 [README](../README.md) 和本文件为准。任何“已转换”都不等于“已完整重现原 Claude Code 功能”；逐项差异请看各 bundle README。
+
+## 8. DSH 0.3.0-rc.3 适配复验（2026-12-17）
+
+**测试环境：** Windows + PowerShell；DeepSeek Harness Desktop **0.3.0-rc.3**（`DSH_PROFILE=desktop`）；用于 `setup.mjs` 与 LSP 子进程的 Node v24.16.0；pnpm 11.28.5；Python 3.11.9。
+
+### 升级时发现的问题
+
+只升级 DSH 后，Plugins 页面里 5 个 bundle 的总开关和 `plugin_manager list_bundles` 仍显示 `enabled:true, installed:true`，但 `plugin_manager list_plugins` 显示以下 4 行是 `enabled:false, fiberPhase:null`，且 `Tool.listTools` 中没有 `lsp`：
+
+- `include:claude-lsp`、`include:claude-lsp-stdio`、`include:claude-lsp-tool`
+- `include:claude-security-guidance-hooks`
+
+原因是这两个 bundle 的 DSH 依赖仍固定在 `0.3.0-rc.2`。rc.3 的兼容预检会按每个 Loader 行的包清单检查 `engines.dsh` 或 DSH peerDependencies；这些 rc.2 包精确要求 `0.3.0-rc.2`，因此被 rc.3 逐行禁用。**bundle 总开关显示开启，不代表里面的能力已加载；rc.2 上的验证结果也不能直接当作 rc.3 兼容证明。**
+
+修复：将 `claude-language-servers` 的 `@deepseek-ai/dsh-lsp`、`@deepseek-ai/dsh-lsp-stdio`、`@deepseek-ai/dsh-tool-lsp` 和 `claude-security-guidance` 的 `@deepseek-ai/dsh-hooks-claude-code`、`@deepseek-ai/dsh-hook-protocol` 精确升级到 `0.3.0-rc.3`，重新生成锁文件；5 个 bundle 的 `engines.dsh` 更新为 `^0.3.0-rc.3`。安装新依赖后 DSH 报告 `restart-required`（`package-moved`）；完全退出并重新打开 Desktop 后复验如下。
+
+### 复验结果
+
+| 检查 | 结果 |
+|---|---|
+| `cordis_inspect` Host `Runtime.getVersion` | `0.3.0-rc.3` |
+| 5 个 bundle（`list_bundles` / profile `package.json`） | `enabled:true, installed:true`，5 个均在 profile bundle 列表中 |
+| 本地 8 个 Loader 行（`plugin_manager list_plugins`） | `claude-dev-workflow-skills`、`claude-security-guidance-hooks`、`claude-mcp-context7`、`claude-mcp-playwright`、`claude-learning-toolkit-skills`、`claude-lsp`、`claude-lsp-stdio`、`claude-lsp-tool` 全部 `enabled:true, fiberPhase:"active"` |
+| 工具注册（`cordis_inspect Tool.listTools`） | 出现 `lsp`（4 个 operation）、`mcp__context7__resolve-library-id`、`mcp__context7__query-docs`、`mcp__playwright__load_tools` |
+| 技能调用 | `skill` 成功加载 `code-review`（`claude-dev-workflow`）与 `build-mcp-server`（`claude-learning-toolkit`）；静态索引仍为 9 + 5 = 14 个技能 |
+| LSP / TypeScript | `goToDefinition`：`sample.ts:6:10` → `sample.ts:1:17`；`hover`：`sample.ts:1:17` → `function greet(name: string): string` |
+| LSP / Python | `goToDefinition`：`sample.py:6:12` → `sample.py:1:5` |
+| MCP / Context7 | `resolve-library-id("React", …)` 返回 `/react/react` 等结果；`query-docs("/react/react", …)` 返回 `useState` + `createRoot` 示例 |
+| MCP / Playwright | `mcp__playwright__load_tools` 加载 `browser_navigate` 与 `browser_close`；导航 `https://example.com` 返回 `Example Domain` 与快照；`browser_close` 成功 |
+| security-guidance | 用 `write` 写入含 `os.system("echo " + value)` 的临时 Python 文件后，真实收到 `⚠️ Security Warning: os.system() runs a shell and is a command-injection sink…`，未拦截工具调用 |
+| 静态校验 | `node scripts/validate.mjs`：`OK: 5 bundles, 14 skills`，manifest、locale、图标、技能索引与隐私扫描通过 |
+
+**本轮未重复验证：** 多 subagent 的完整工作流、security-guidance 的 Anthropic 凭据相关审查层、Playwright 的其余工具、长时稳定性，以及 Linux/macOS。详见第 1–7 节的未验证项；它们在 rc.3 下同样没有被宣称通过。

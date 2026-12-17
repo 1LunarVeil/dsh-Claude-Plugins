@@ -36,8 +36,8 @@ The per-bundle `NOTICE.md` files contain more detail on changes (prompt rewrites
 
 Dependencies are installed by the user with pnpm and are not committed. See each bundle's `package.json` / `pnpm-lock.yaml` for exact versions and integrity data.
 
-- `@deepseek-ai/dsh-lsp`, `@deepseek-ai/dsh-lsp-stdio`, `@deepseek-ai/dsh-tool-lsp` — DeepSeek Harness, 0.3.0-rc.2
-- `@deepseek-ai/dsh-hooks-claude-code`, `@deepseek-ai/dsh-hook-protocol` — DeepSeek Harness, 0.3.0-rc.2
+- `@deepseek-ai/dsh-lsp`, `@deepseek-ai/dsh-lsp-stdio`, `@deepseek-ai/dsh-tool-lsp` — DeepSeek Harness, 0.3.0-rc.3
+- `@deepseek-ai/dsh-hooks-claude-code`, `@deepseek-ai/dsh-hook-protocol` — DeepSeek Harness, 0.3.0-rc.3
 - `typescript-language-server@6.1.0`, `typescript@6.0.3`, `pyright@1.1.414` — language servers/tools; see their packages for licenses
 - Context7 is a hosted service by Upstash; Playwright MCP is provided by Microsoft (`@playwright/mcp@0.0.87` is downloaded through `npx` at runtime). Their server code is not included in this repository and their own terms and privacy policies apply.
 

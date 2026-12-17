@@ -8,5 +8,5 @@ Changes made for DeepSeek Harness:
 
 - `hooks.dsh.json` is a new, reduced hook configuration using DSH tool matcher names (`write|edit`) and a Windows PowerShell invocation of Python. The original `hooks.json` is retained untouched in the copied hooks directory for reference but is not loaded by this bundle.
 - `security_reminder_hook.py` maps DSH's lowercase `write`/`edit` tool names to the upstream `Write`/`Edit` names before the upstream event dispatch runs. Bash/pwsh mapping is also present for future configurations.
-- The bundle uses `@deepseek-ai/dsh-hooks-claude-code@0.3.0-rc.2` and `@deepseek-ai/dsh-hook-protocol@0.3.0-rc.2` to run supported Claude command hooks on DSH interception points.
+- The bundle uses `@deepseek-ai/dsh-hooks-claude-code@0.3.0-rc.3` and `@deepseek-ai/dsh-hook-protocol@0.3.0-rc.3` to run supported Claude command hooks on DSH interception points.
 - By default the LLM-based Stop/commit/push review and the Agent SDK bootstrap are disabled; the active configuration only uses pattern rules and the working-tree baseline.
